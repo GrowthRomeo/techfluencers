@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "techfluencers", "runtimeExecutable": "/usr/bin/env", "runtimeArgs": ["DATA_DIR=./data/preview", "npm", "run", "dev"], "port": 5173 }
+  ]
+}

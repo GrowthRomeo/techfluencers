@@ -1,0 +1,9 @@
+node_modules
+.npm-cache
+dist
+release
+data
+.git
+.env*
+.vercel
+.claude

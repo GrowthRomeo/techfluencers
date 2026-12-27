@@ -1,0 +1,12 @@
+node_modules/
+.npm-cache/
+dist/
+release/
+data/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.claude/settings.local.json
+.vercel/

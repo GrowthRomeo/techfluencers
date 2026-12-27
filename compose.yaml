@@ -1,0 +1,19 @@
+# Runs the app with its own Postgres on one server. Put HTTPS in front of it (see docs/hosting.md).
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/techfluencers
+      MASTER_KEY: ${MASTER_KEY:?Set MASTER_KEY}
+      SETUP_TOKEN: ${SETUP_TOKEN:?Set SETUP_TOKEN}
+      PUBLIC_URL: ${PUBLIC_URL:?Set PUBLIC_URL}
+    depends_on: { db: { condition: service_healthy } }
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment: { POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}", POSTGRES_DB: techfluencers }
+    volumes: ["db:/var/lib/postgresql"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres"], interval: 5s, retries: 20 }
+volumes: { db: {} }

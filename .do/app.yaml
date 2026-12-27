@@ -1,0 +1,18 @@
+name: techfluencers
+services:
+  - name: web
+    dockerfile_path: Dockerfile
+    source_dir: /
+    git: { repo_clone_url: https://github.com/OWNER/techfluencers.git, branch: main }
+    http_port: 8080
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-1gb
+    health_check: { http_path: /api/health }
+    envs:
+      - { key: DATABASE_URL, scope: RUN_TIME, value: "${db.DATABASE_URL}" }
+      - { key: DATABASE_SSL, scope: RUN_TIME, value: no-verify }
+      - { key: PUBLIC_URL, scope: RUN_TIME, value: "${APP_URL}" }
+      - { key: MASTER_KEY, scope: RUN_TIME, type: SECRET, value: CHANGE_ME }
+      - { key: SETUP_TOKEN, scope: RUN_TIME, type: SECRET, value: CHANGE_ME }
+databases:
+  - { name: db, engine: PG, production: false }
